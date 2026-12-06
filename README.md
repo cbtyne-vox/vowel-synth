@@ -2,6 +2,10 @@
 
 A browser-based vowel synthesizer for teaching acoustic registration (open, close and whoop timbres) in voice pedagogy, made by Chadley Ballantyne, Stetson University.
 
+![Demo of the Vowel Synth Lab](demo.gif)
+
+*Demo: changing vowels, then the scale player. Watch the label switch between open, close and whoop as H1 and H2 cross fR1. No sound in the GIF.*
+
 It shows harmonics and vocal-tract resonances on a piano keyboard, a grand staff, a spectrum and a waveform, so students can see H1 and H2 cross fR1 while they hear the timbre change.
 
 - Source: Liljencrants-Fant glottal flow model, or the closure transient alone
