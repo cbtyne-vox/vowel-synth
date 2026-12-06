@@ -12,3 +12,7 @@ It shows harmonics and vocal-tract resonances on a piano keyboard, a grand staff
 Made in the tradition of MADDE, Svante Granqvist's formant synthesizer.
 
 Open `index.html` in Chrome, or visit the live page through GitHub Pages.
+
+## License
+
+© 2026 Chadley Ballantyne. Free and open source under the [GNU General Public License v3](LICENSE). You may use, share, and adapt this lab. Any version you share must keep the visible credit (© 2026 Chadley Ballantyne · ChadleyBallantyne.com, with a link to the original) and stay under the same license. See [NOTICE.md](NOTICE.md) for the full terms. Built with Claude.
