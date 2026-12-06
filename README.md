@@ -6,6 +6,15 @@ A browser-based vowel synthesizer for teaching acoustic registration (open, clos
 
 *Demo: changing vowels, then the scale player. Watch the label switch between open, close and whoop as H1 and H2 cross fR1. No sound in the GIF.*
 
+## Demo videos (with sound)
+
+Short clips recorded from the lab itself, with its own sound:
+
+- [Vowels at one pitch](demos/vowels.mp4): [i], [e], [a], [o], [u] on C4, with the spectrum.
+- [Scale player](demos/scale.mp4): an octave scale on [o], with the label moving through open, close, and whoop.
+- [Soprano, [a], Track H1](demos/soprano-ah-tracking-whoop.mp4): octave scale from C5; fR1 follows H1 into whoop.
+- [Baritone, [ɛ], Close timbre](demos/baritone-eh-close-timbre.mp4): octave scale from A3; open, then close, with fR1 tracking between H1 and H2 from F4.
+
 It shows harmonics and vocal-tract resonances on a piano keyboard, a grand staff, a spectrum and a waveform, so students can see H1 and H2 cross fR1 while they hear the timbre change.
 
 - Source: Liljencrants-Fant glottal flow model, or the closure transient alone
@@ -14,6 +23,8 @@ It shows harmonics and vocal-tract resonances on a piano keyboard, a grand staff
 - Preloaded patterns, including the Bozeman scale (5 6 7 6 5 4 3 2 1)
 
 Made in the tradition of MADDE, Svante Granqvist's formant synthesizer.
+
+The open, close, and whoop timbre framework, and the way the readout labels it, come from Kenneth Bozeman's work on acoustic registration: *Practical Vocal Acoustics: Pedagogic Applications for Teachers and Singers* (Pendragon Press, 2013) and *Kinesthetic Voice Pedagogy 2: Motivating Acoustic Efficiency* (Inside View Press, 2021).
 
 Open `index.html` in Chrome, or visit the live page through GitHub Pages.
 
