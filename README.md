@@ -24,7 +24,7 @@ It shows harmonics and vocal-tract resonances on a piano keyboard, a grand staff
 
 Made in the tradition of MADDE, Svante Granqvist's formant synthesizer.
 
-The open, close, and whoop timbre framework, and the way the readout labels it, come from Kenneth Bozeman's work on acoustic registration: *Practical Vocal Acoustics: Pedagogic Applications for Teachers and Singers* (Pendragon Press, 2013) and *Kinesthetic Voice Pedagogy 2: Motivating Acoustic Efficiency* (Inside View Press, 2021).
+The open, close, and whoop timbre framework, and the way the readout labels it, come from Kenneth Bozeman's work on acoustic registration: *Practical Vocal Acoustics: Pedagogic Applications for Teachers and Singers* (Pendragon Press, 2013; 2nd ed., Bloomsbury Academic, 2025) and *Kinesthetic Voice Pedagogy 2: Motivating Acoustic Efficiency* (Inside View Press, 2021).
 
 Open `index.html` in Chrome, or visit the live page through GitHub Pages.
 
