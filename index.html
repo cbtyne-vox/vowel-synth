@@ -98,6 +98,9 @@ canvas { display: block; width: 100%; }
 .staffwrap { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; overflow-x: auto; }
 .kbdscroll { background: var(--scope-bg); border-radius: 8px; padding: 6px; overflow-x: auto; }
 #kbd { height: 300px; min-width: 980px; touch-action: none; cursor: pointer; }
+/* the fR1 / H1 / H2 note under the keyboard title gets its own line, so the keyboard never jumps when the note changes length */
+section[aria-label="Keyboard"] > .row > .row { flex: 1 1 auto; }
+#k-ratio { flex-basis: 100%; }
 .kbview { display: block; width: 100%; margin: 8px 0 0; }
 .kbview[hidden] { display: none; }
 .kbview-label { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
