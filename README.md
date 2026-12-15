@@ -18,13 +18,24 @@ Short clips recorded from the lab itself, with its own sound:
 It shows harmonics and vocal-tract resonances on a piano keyboard, a grand staff, a spectrum and a waveform, so students can see H1 and H2 cross fR1 while they hear the timbre change.
 
 - Source: Liljencrants-Fant glottal flow model, or the closure transient alone
-- Five resonances, with fR1 tracking options (fixed, track H1, track H2) and a singer's formant cluster control
+- Five voice types (soprano, mezzo, tenor, baritone, bass). Each vowel's fR1 comes from Kenneth Bozeman's chart of approximate first formant locations: fR1 is set an octave above the pair of notes where the chart shows the voice turning from open to close
+- Five resonances, with fR1 tracking options (fixed, track H1, track H2, close timbre) and a singer's formant cluster control
+- Hear the resonances: play only the part of the sound around fR1, fR2, the singer's formant cluster (SFC) or any mix of them (band-pass), or notch those parts out, with separate widths for fR1 and fR2
 - Register (chest to head), decay, vibrato rate and extent
 - Preloaded patterns, including the Bozeman scale (5 6 7 6 5 4 3 2 1)
 
 Made in the tradition of MADDE, Svante Granqvist's formant synthesizer.
 
-The open, close, and whoop timbre framework, and the way the readout labels it, come from Kenneth Bozeman's work on acoustic registration: *Practical Vocal Acoustics: Pedagogic Applications for Teachers and Singers* (Pendragon Press, 2013; 2nd ed., Bloomsbury Academic, 2025) and *Kinesthetic Voice Pedagogy 2: Motivating Acoustic Efficiency* (Inside View Press, 2021).
+The open, close, and whoop timbre framework, the way the readout labels it, and the fR1 values for the five voice types come from Kenneth Bozeman's work on acoustic registration. fR2 and the higher resonances, and the singer's formant regions, are teaching approximations. The Close timbre rules, the Modify front vowels rate, and the default filter widths were set by ear.
+
+References (full list with what each is used for is at the bottom of the page):
+
+- Bozeman KW (2013). Practical Vocal Acoustics: Pedagogic Applications for Teachers and Singers. Pendragon Press. (Open, close, and whoop timbre; F1 tracking H1 by vowel opening, p. 30; the chart "Approximate First Formant Locations, with Turning/Closing Pitches Below," which sets fR1 for the five voice types.)
+- Bozeman K (2021). Kinesthetic Voice Pedagogy 2: Motivating Acoustic Efficiency (expanded ed.). Inside View Press. (The acoustic registration framework.)
+- Bozeman K (2025). Practical Vocal Acoustics: Pedagogic Applications for Teachers and Singers (2nd ed.). Bloomsbury Academic.
+- Bristow-Johnson R (2021). Audio EQ Cookbook. W3C Working Group Note. https://www.w3.org/TR/audio-eq-cookbook/ (Filter formulas for Hear the resonances.)
+- Fant G, Liljencrants J, Lin Q (1985). A four-parameter model of glottal flow. STL-QPSR 26(4):1-13. (The glottal pulse source.)
+- Granqvist S (n.d.). Madde [computer software]. Tolvan Data. https://www.tolvan.com (The synthesizer this lab follows in spirit; no code taken.)
 
 Open `index.html` in Chrome, or visit the live page through GitHub Pages.
 

@@ -110,6 +110,9 @@ section[aria-label="Keyboard"] > .row > .row { flex: 1 1 auto; }
   .kbdscroll { scrollbar-width: none; }
 }
 #wave { height: 170px; }
+.refs ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; line-height: 1.5; }
+.refs a { color: var(--accent); overflow-wrap: anywhere; }
+.refs .use { color: var(--muted); font-size: 12.5px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
@@ -160,6 +163,8 @@ html, button, input, select, label { touch-action: manipulation; }
 .seg button { border: 0; border-radius: 0; background: transparent; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg.voices { display: flex; }
+.seg.voices button { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; }
 .note { font-size: 12.5px; color: var(--muted); margin: 0; }
 .check { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
 details summary { cursor: pointer; font-size: 13px; color: var(--muted); }
@@ -273,10 +278,14 @@ details .field { margin-top: 8px; }
 
       <div class="field">
         <span class="lab">Voice</span>
-        <div class="seg" role="group" aria-label="Voice set">
-          <button type="button" data-voice="treble" aria-pressed="true">Treble</button>
-          <button type="button" data-voice="low">Non-treble</button>
+        <div class="seg voices" role="group" aria-label="Voice type">
+          <button type="button" data-voice="soprano" aria-pressed="true">Soprano</button>
+          <button type="button" data-voice="mezzo">Mezzo</button>
+          <button type="button" data-voice="tenor">Tenor</button>
+          <button type="button" data-voice="baritone">Baritone</button>
+          <button type="button" data-voice="bass">Bass</button>
         </div>
+        <p class="note" id="turn-note"></p>
       </div>
 
       <div class="field">
@@ -293,8 +302,8 @@ details .field { margin-top: 8px; }
       </div>
 
       <div class="field">
-        <div class="lab"><label for="f1">Vowel fR1</label><output id="f1-out" for="f1">550 Hz</output></div>
-        <input type="range" id="f1" min="200" max="1200" step="5" value="550">
+        <div class="lab"><label for="f1">Vowel fR1</label><output id="f1-out" for="f1">569 Hz</output></div>
+        <input type="range" id="f1" min="200" max="1200" step="1" value="569">
       </div>
       <div class="field">
         <div class="lab"><label for="f2">Vowel fR2</label><output id="f2-out" for="f2">950 Hz</output></div>
@@ -309,16 +318,39 @@ details .field { margin-top: 8px; }
           <button type="button" data-track="h2">Track H2</button>
           <button type="button" data-track="h3" id="h3-btn" hidden>Close timbre</button>
         </div>
-        <p class="note">Track H1 raises fR1 with the pitch once fo reaches it, the way a singer opens the vowel to keep whoop (Price). Track H2 keeps fR1 on 2fo, the yell or belt strategy.</p>
+        <p class="note">Track H1 raises fR1 with the pitch once fo reaches it, the way a singer opens the vowel to keep whoop (Bozeman, 2013, p. 30). Track H2 keeps fR1 on 2fo, the yell or belt strategy.</p>
         <div id="h3-ctl" hidden>
           <div class="seg" role="group" aria-label="Where close timbre begins" style="margin-top: 6px;">
             <button type="button" data-passaggio="bari" aria-pressed="true">Baritone (from F4)</button>
             <button type="button" data-passaggio="tenor" aria-pressed="false">Tenor (from F♯4)</button>
           </div>
-          <p class="note">Close timbre, for non-treble voices: from the start note up, fR1 sits between H1 and H2 so the voice stays out of open timbre. For [ɔ], [o], [e] and [ɛ], fR1 is centered between H1 and H2. [u] raises fR1 only as far as it needs to. [a] brings fR1 down a little and fR2 up a little. [i] keeps fR1 just above H1, or it starts to sound like [ɛ], and it starts tracking earlier, as soon as H1 gets close to fR1, so it never reaches whoop. [i], [e] and [ɛ] also bring fR2 down a little as fR1 rises; the back vowels keep fR2 where it is. Below the start note it behaves like Fixed.</p>
+          <p class="note">Close timbre, for tenor, baritone and bass: from the start note up, fR1 sits between H1 and H2 so the voice stays out of open timbre. For [ɔ], [o], [e] and [ɛ], fR1 is centered between H1 and H2. [u] raises fR1 only as far as it needs to. [a] holds fR1 at about its chart value (it only comes down, to about 634 Hz for baritone, scaled for tenor and bass) and brings fR2 up a little. [i] keeps fR1 just above H1, or it starts to sound like [ɛ], and it starts tracking earlier, as soon as H1 gets close to fR1, so it never reaches whoop. [i], [e] and [ɛ] also bring fR2 down a little as fR1 rises; the back vowels keep fR2 where it is. Below the start note it behaves like Fixed.</p>
         </div>
         <label class="check"><input type="checkbox" id="modvowel"> Modify front vowels</label>
         <p class="note">When tracking raises fR1, front vowels ([i], [e], [ɛ]) also bring fR2 down toward the middle of the vowel space, as singers do when they modify a vowel high in the range. Without it, fR2 stays where it is set and only moves up to stay clear of fR1.</p>
+      </div>
+
+      <div class="field">
+        <span class="lab">Hear the resonances</span>
+        <div class="seg" role="group" aria-label="Resonance filter">
+          <button type="button" data-filt="off" aria-pressed="true">Off</button>
+          <button type="button" data-filt="only">Only these</button>
+          <button type="button" data-filt="remove">Remove these</button>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="filt1" checked> fR1</label>
+          <label class="check"><input type="checkbox" id="filt2"> fR2</label>
+          <label class="check"><input type="checkbox" id="filt3"> SFC</label>
+        </div>
+        <div class="field">
+          <div class="lab"><label for="filtw1">fR1 width</label><output id="filtw1-out" for="filtw1">1/3 octave</output></div>
+          <input type="range" id="filtw1" min="0.15" max="1" step="0.01" value="0.33">
+        </div>
+        <div class="field">
+          <div class="lab"><label for="filtw2">fR2 width</label><output id="filtw2-out" for="filtw2">1/4 octave</output></div>
+          <input type="range" id="filtw2" min="0.15" max="1" step="0.01" value="0.25">
+        </div>
+        <p class="note">Only these: you hear just the part of the sound around the ones you check (fR1, fR2, SFC), so the peak stands on its own (turned up to about the loudness of the full voice; the displays show the true levels). Remove these: that part is notched out, so you hear the voice without it. SFC is the singer's formant region, the same band shaded on the spectrum: 2500 to 3500 Hz for tenor, baritone and bass, 3000 to 4000 Hz for soprano and mezzo. The filter follows fR1 and fR2 when they move, and the displays show the filtered levels (the shaded band).</p>
       </div>
 
       <div class="field">
@@ -402,7 +434,7 @@ details .field { margin-top: 8px; }
         <div class="field">
           <div class="lab"><label for="sfc">Cluster: unclustered ↔ clustered</label><output id="sfc-out" for="sfc">Unclustered</output></div>
           <input type="range" id="sfc" min="0" max="100" step="1" value="0">
-          <p class="note">Draws fR3, fR4 and fR5 together into one band: about 2500 to 3500 Hz for non-treble voices, 3000 to 4000 Hz for treble. The band is shaded on the spectrum. Try the 4 kHz or 8 kHz view.</p>
+          <p class="note">Draws fR3, fR4 and fR5 together into one band: about 2500 to 3500 Hz for tenor, baritone and bass, 3000 to 4000 Hz for soprano and mezzo. The band is shaded on the spectrum. Try the 4 kHz or 8 kHz view.</p>
         </div>
         <div class="field">
           <div class="lab"><label for="f3">fR3 (unclustered)</label><output id="f3-out" for="f3">3100 Hz</output></div>
@@ -424,7 +456,22 @@ details .field { margin-top: 8px; }
 
   <section class="panel" aria-label="About">
     <h2>About</h2>
-    <p class="note">Vowel Synth Lab was made by Chadley Ballantyne (Stetson University) for teaching acoustic registration in voice pedagogy. It follows the tradition of MADDE, Svante Granqvist's formant synthesizer, which many voice teachers have used for years to demonstrate harmonic and resonance interactions. The open, close, and whoop timbre framework, and the way the readout labels it, come from Kenneth Bozeman's work on acoustic registration: <i>Practical Vocal Acoustics: Pedagogic Applications for Teachers and Singers</i> (Pendragon Press, 2013; 2nd ed., Bloomsbury Academic, 2025) and <i>Kinesthetic Voice Pedagogy 2: Motivating Acoustic Efficiency</i> (Inside View Press, 2021). The source is a Liljencrants-Fant glottal flow model (or, optionally, the closure transient alone), sent through five vocal-tract resonances. Built with Claude. Runs in Chrome or any current browser, with nothing to install.</p>
+    <p class="note">Vowel Synth Lab was made by Chadley Ballantyne (Stetson University) for teaching acoustic registration in voice pedagogy. It follows the tradition of MADDE, Svante Granqvist's formant synthesizer, which many voice teachers have used for years to demonstrate harmonic and resonance interactions. The open, close, and whoop timbre framework, the way the readout labels it, and the fR1 values for the five voice types come from Kenneth Bozeman's work on acoustic registration (see References). The source is a Liljencrants-Fant glottal flow model (or, optionally, the closure transient alone), sent through five vocal-tract resonances. Built with Claude. Runs in Chrome or any current browser, with nothing to install.</p>
+  </section>
+
+  <section class="panel refs" id="references" aria-label="References">
+    <h2>References and credits</h2>
+    <p class="note">This lab is a teaching model. The voice is a glottal pulse sent through five resonances, and the strategies (Track H1, Track H2, Close timbre, Modify front vowels) are simplified rules, not a simulation of a singer's vocal tract.</p>
+    <p class="note">The five voice-type buttons set fR1 from Bozeman's chart "Approximate First Formant Locations, with Turning/Closing Pitches Below." The chart gives a pair of notes for each vowel where the voice turns from open to close timbre as H2 rises past fR1, and fR1 is set an octave above that pair, between its two notes. The chart gives fR1 only: fR2 and the higher resonances are one set for soprano and mezzo and one for tenor, baritone and bass, as are the singer's formant regions (2500 to 3500 Hz and 3000 to 4000 Hz). Those values are teaching approximations, not taken from a source. The Close timbre rules, the rate at which Modify front vowels lowers fR2, and the default fR1 widths for Hear the resonances (1/3 octave for fR1, 1/4 octave for fR2) were set by ear by the author.</p>
+    <ol>
+      <li>Bozeman, K. W. (2013). <i>Practical vocal acoustics: Pedagogic applications for teachers and singers</i>. Pendragon Press.<br><span class="use">Used for: open, close, and whoop timbre and how the readout labels them; raising F1 with the pitch by opening the vowel to keep whoop timbre (Track H1; p. 30); and the chart "Approximate First Formant Locations, with Turning/Closing Pitches Below," which credits this book and sets fR1 for the five voice types (chart image at <a href="http://www.kenbozeman.com/resources/1stFormantLocationsImage.jpg">kenbozeman.com</a>).</span></li>
+      <li>Bozeman, K. (2021). <i>Kinesthetic voice pedagogy 2: Motivating acoustic efficiency</i> (Expanded ed.). Inside View Press.<br><span class="use">Used for: the acoustic registration framework the readout follows, for treble and non-treble voices.</span></li>
+      <li>Bozeman, K. (2025). <i>Practical vocal acoustics: Pedagogic applications for teachers and singers</i> (2nd ed.). Bloomsbury Academic.<br><span class="use">Second edition of the 2013 book; cited for the same framework.</span></li>
+      <li>Bristow-Johnson, R. (2021). <i>Audio EQ cookbook</i> (W3C Working Group Note). W3C. <a href="https://www.w3.org/TR/audio-eq-cookbook/">https://www.w3.org/TR/audio-eq-cookbook/</a><br><span class="use">Used for: the filter formulas behind Hear the resonances (band edges and notches).</span></li>
+      <li>Fant, G., Liljencrants, J., &amp; Lin, Q. (1985). A four-parameter model of glottal flow. <i>STL-QPSR, 26</i>(4), 1–13.<br><span class="use">Used for: the glottal pulse source (the LF model).</span></li>
+      <li>Granqvist, S. (n.d.). <i>Madde</i> [Computer software]. Tolvan Data. <a href="https://www.tolvan.com">https://www.tolvan.com</a><br><span class="use">The formant synthesizer this lab follows in spirit, used by many voice teachers to show harmonics and resonances. No code was taken from it.</span></li>
+    </ol>
+    <p class="note">Vowel Synth Lab by Chadley Ballantyne, Stetson University.</p>
   </section>
 </div>
 
@@ -543,7 +590,32 @@ class Voice {
     this.dlen = Math.max(8, Math.round(0.006 * sr));     // 6 ms look-ahead, so the gain is down before the peak arrives
     this.dl = new Float32Array(this.dlen); this.di = 0;
     this.count = 0; this.seed = 22222; this.closures = null;
+    // resonance filter (listen to fR1/fR2 alone, or remove them): weights glide so switching never clicks
+    this.fMode = "off"; this.fOn = [true, false, false]; this.fW = [0.33, 0.25]; this.fSfc = [3000, 4000];
+    this.wO = 0; this.wR = 0; this.sel = [0, 0, 0];
+    this.pD = 0; this.pW = 0; this.mk = 1;   // "only" is brought up to about the loudness of the full voice
+    this.fq = new Float64Array(30 * 5);   // 30 biquads x [b0, b1, b2, a1, a2]
+    this.fz = new Float64Array(30 * 4);   // 30 biquads x [x1, x2, y1, y2]
     this.coefs();
+  }
+  // RBJ biquads, normalized [b0, b1, b2, a1, a2]. bp: 0 dB at the center. bw in octaves.
+  static biq(type, f0, bw, sr) {
+    const w0 = 2 * Math.PI * Math.min(f0, 0.45 * sr) / sr, sn = Math.sin(w0), cs = Math.cos(w0);
+    if (type === "lp" || type === "hp") {   // bw is Q here
+      const al = sn / (2 * bw), a0 = 1 + al, k = type === "lp" ? (1 - cs) / 2 : (1 + cs) / 2;
+      return [k / a0, (type === "lp" ? 2 * k : -2 * k) / a0, k / a0, -2 * cs / a0, (1 - al) / a0];
+    }
+    const al = sn * Math.sinh(Math.LN2 / 2 * bw * w0 / sn), a0 = 1 + al;
+    return type === "bp" ? [al / a0, 0, -al / a0, -2 * cs / a0, (1 - al) / a0]
+                         : [1 / a0, -2 * cs / a0, 1 / a0, -2 * cs / a0, (1 - al) / a0];
+  }
+  fTargets() {
+    return { wO: this.fMode === "only" ? 1 : 0, wR: this.fMode === "remove" ? 1 : 0 };
+  }
+  // the three filter bands in Hz: around fR1 and fR2 (fW octaves wide), and the singer's formant region
+  static bands(F, w, sfc) {
+    const e1 = Math.pow(2, w[0] / 2), e2 = Math.pow(2, w[1] / 2);
+    return [[F[0] / e1, F[0] * e1], [F[1] / e2, F[1] * e2], [sfc[0], sfc[1]]];
   }
   set(p) {
     if (p.f0 !== undefined) this.f0T = p.f0;
@@ -561,8 +633,13 @@ class Voice {
     if (p.amp !== undefined) this.ampT = p.amp;
     if (p.gain !== undefined) this.gain = p.gain;
     if (p.dyn !== undefined) this.dyn = p.dyn;
+    if (p.filt) { this.fMode = p.filt.mode; this.fOn = p.filt.on.slice(); this.fW = p.filt.w.slice(); this.fSfc = p.filt.sfc.slice(); }
   }
-  snap() { this.F = this.FT.slice(); this.BW = this.BWT.slice(); this.lf0 = Math.log(this.f0T); this.amp = this.ampT; this.coefs(); }
+  snap() {
+    this.F = this.FT.slice(); this.BW = this.BWT.slice(); this.lf0 = Math.log(this.f0T); this.amp = this.ampT;
+    const t = this.fTargets(); this.wO = t.wO; this.wR = t.wR; this.sel = this.fOn.map((o) => (o ? 1 : 0));
+    this.coefs();
+  }
   coefs() {
     const T = 1 / this.sr;
     for (let i = 0; i < 5; i++) {
@@ -573,6 +650,29 @@ class Voice {
       const co = -ro * ro, bo = 2 * ro * Math.cos(2 * Math.PI * this.F[i] * T);
       this.Bo[i] = bo; this.Co[i] = co; this.Ao[i] = 1 - bo - co;
     }
+    // Bands r = 0 fR1, 1 fR2, 2 singer's formant region.
+    // "Only": a flat band with steep 8th-order Butterworth edges (48 dB per octave), so harmonics well below
+    // or above it are gone, not just turned down. Biquads 8r..8r+3 high-pass at the lower edge, 8r+4..8r+7 low-pass at the upper.
+    // "Remove": notch pair 24+2r, 25+2r at the band's center, about as wide as the band at -3 dB.
+    const q = this.fq, put = (j, c) => { for (let m = 0; m < 5; m++) q[j * 5 + m] = c[m]; };
+    const B = Voice.bands(this.F, this.fW, this.fSfc);
+    for (let r = 0; r < 3; r++) {
+      const [lo, hi] = B[r];
+      for (let k = 0; k < 4; k++) {
+        put(8 * r + k, Voice.biq("hp", lo, Voice.BUTTER8[k], this.sr));
+        put(8 * r + 4 + k, Voice.biq("lp", hi, Voice.BUTTER8[k], this.sr));
+      }
+      const nt = Voice.biq("notch", Math.sqrt(lo * hi), Math.log2(hi / lo) / 1.55, this.sr);
+      put(24 + 2 * r, nt); put(25 + 2 * r, nt);
+    }
+  }
+  static get BUTTER8() { return [0.50980, 0.60134, 0.89998, 2.56292]; }   // Q of the four sections of an 8th-order Butterworth
+  band(r, x) { const j = 8 * r; for (let k = 0; k < 8; k++) x = this.bq(j + k, x); return x; }
+  bq(j, x) {
+    const q = this.fq, z = this.fz, c = j * 5, d = j * 4;
+    const y = q[c] * x + q[c + 1] * z[d] + q[c + 2] * z[d + 1] - q[c + 3] * z[d + 2] - q[c + 4] * z[d + 3];
+    z[d + 1] = z[d]; z[d] = x; z[d + 3] = z[d + 2]; z[d + 2] = y;
+    return y;
   }
   rand() { this.seed = (this.seed * 1103515245 + 12345) & 0x7fffffff; return this.seed / 0x3fffffff - 1; }
   render(out, n) {
@@ -609,6 +709,23 @@ class Voice {
         const y = A[i] * x + B[i] * this.y1[i] + C[i] * this.y2[i];
         this.y2[i] = this.y1[i]; this.y1[i] = y; x = y;
       }
+      // resonance filter
+      const ft = this.fTargets();
+      this.wO += (ft.wO - this.wO) * kA; this.wR += (ft.wR - this.wR) * kA;
+      for (let r = 0; r < 3; r++) this.sel[r] += ((this.fOn[r] ? 1 : 0) - this.sel[r]) * kA;
+      if (this.wO > 1e-5 || this.wR > 1e-5) {
+        let only = 0;
+        if (this.wO > 1e-5) {
+          for (let b = 0; b < 3; b++) if (this.sel[b] > 1e-5) only += this.sel[b] * this.band(b, x);
+        }
+        let r = x;
+        if (this.wR > 1e-5) for (let b = 0; b < 3; b++) if (this.sel[b] > 1e-5) r += this.sel[b] * (this.bq(25 + 2 * b, this.bq(24 + 2 * b, r)) - r);
+        const kP = 1 - Math.exp(-1 / (0.25 * sr));
+        this.pD += (x * x - this.pD) * kP; this.pW += (only * only - this.pW) * kP;
+        const mkT = Math.min(8, Math.max(1, Math.sqrt(this.pD / (this.pW + 1e-12))));
+        this.mk += (mkT - this.mk) * kP;
+        x = x * (1 - this.wO - this.wR) + only * this.wO * this.mk + r * this.wR;
+      } else if (this.count % 4096 === 0) this.fz.fill(0);
       this.amp += (this.ampT - this.amp) * kA;
       const yv = x * this.gain * this.amp;
       if (!this.dyn) { out[s] = yv; continue; }
@@ -642,18 +759,48 @@ registerProcessor('voice-proc', VoiceProc);
 `;
 
 /* ===================== Vowel data (approximate sung values, Hz) ===================== */
+// fR2 and fR3-fR5 by voice group (treble: soprano and mezzo; non-treble: tenor, baritone, bass)
 const VOWELS = {
   treble: { i: [310, 2700], e: [460, 2400], E: [620, 2200], a: [850, 1250], O: [640, 980], o: [550, 950], u: [380, 900], F345: [3100, 3900, 4600] },
   low:    { i: [330, 2250], e: [400, 2000], E: [540, 1800], a: [720, 1100], O: [560, 860], o: [460, 820], u: [310, 820], F345: [2550, 3400, 4200] }
 };
+// fR1 by voice type, from Kenneth Bozeman's chart "Approximate First Formant Locations, with Turning/Closing
+// Pitches Below" (Practical Vocal Acoustics). Each vowel has a pair of notes: the voice turns from open to close
+// timbre between them, as H2 rises past fR1. So fR1 sits an octave above the pair, between its two notes
+// (5 cents below the midpoint, so the readout shows the lower note Open and the upper note Close).
+// Spelled as on the chart (tenor [ɔ] is printed E4 and F♭4).
+const GROUP = { soprano: "treble", mezzo: "treble", tenor: "low", baritone: "low", bass: "low" };
+const VOICE_NAMES = { soprano: "Soprano", mezzo: "Mezzo", tenor: "Tenor", baritone: "Baritone", bass: "Bass" };
+const TURN = {
+  soprano:  { i: ["G3", "A♭3"], e: ["D4", "E4"], E: ["E4", "F4"], a: ["G4", "A♭4"], O: ["E4", "F4"], o: ["C♯4", "D4"], u: ["A3", "B3"] },
+  mezzo:    { i: ["F♯3", "G3"], e: ["C♯4", "D4"], E: ["E♭4", "F♭4"], a: ["F♯4", "G4"], O: ["E4", "F4"], o: ["C4", "D♭4"], u: ["G3", "A3"] },
+  tenor:    { i: ["F♯3", "G3"], e: ["C♯4", "D4"], E: ["E♭4", "F♭4"], a: ["F♯4", "G4"], O: ["E4", "F♭4"], o: ["C4", "D♭4"], u: ["G3", "A3"] },
+  baritone: { i: ["E3", "F3"], e: ["B3", "C4"], E: ["C♯4", "D4"], a: ["D♯4", "E4"], O: ["C4", "D♭4"], o: ["B3", "C4"], u: ["F3", "G♭3"] },
+  bass:     { i: ["D3", "E3"], e: ["A3", "B3"], E: ["C♭4", "D♭4"], a: ["D4", "E♭4"], O: ["B3", "C4"], o: ["A♭3", "B♭3"], u: ["E3", "F3"] }
+};
+function midiOfName(n) {
+  const pc = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[n[0]];
+  const acc = (n.match(/♯/g) || []).length - (n.match(/♭/g) || []).length;
+  return 12 * (parseInt(n.slice(-1), 10) + 1) + pc + acc;
+}
+const turnF1 = (pair) => 440 * Math.pow(2, ((midiOfName(pair[0]) + midiOfName(pair[1])) / 2 - 0.05 + 12 - 69) / 12);
+const VOICE_SETS = {};
+for (const v of Object.keys(TURN)) {
+  const g = VOWELS[GROUP[v]], set = { F345: g.F345 };
+  for (const k of Object.keys(TURN[v])) set[k] = [Math.round(turnF1(TURN[v][k])), g[k][1]];
+  VOICE_SETS[v] = set;
+}
+const grp = () => GROUP[state.voice];
+const vset = () => VOICE_SETS[state.voice];
 const VOWEL_KEYS = ["i", "e", "E", "a", "O", "o", "u"];
 
 /* ===================== State and helpers ===================== */
 const state = {
-  midi: 60, voice: "treble", vowel: "o", f1: 550, f2: 950, f3: 3100, f4: 3900, f5: 4600, sfc: 0,
+  midi: 60, voice: "soprano", vowel: "o", f1: 569, f2: 950, f3: 3100, f4: 3900, f5: 4600, sfc: 0,
   track: "fixed", passaggio: "bari", modvowel: false, vib: true, vol: 0.6, bright: 50, oq: 0.6, breath: 5, bw1: 70,
   src: "lf", range: 4000, playing: false,
-  vibRate: 5.5, vibExt: 0.45, reg: 30, decay: 35
+  vibRate: 5.5, vibExt: 0.45, reg: 30, decay: 35,
+  filt: "off", filt1: true, filt2: false, filt3: false, filtW1: 0.33, filtW2: 0.25
 };
 const NAMES = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
 const hzOf = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -675,14 +822,17 @@ const f0 = () => hzOf(state.midi);
 //  front vowels also bring fR2 down as fR1 rises (all three front vowels at the "Modify front vowels" rate)
 //  back vowels keep their fR2. The vowel is read from the current fR1/fR2 settings (nearest preset).
 const CLOSE_START = { bari: 65, tenor: 66 };   // F4, F#4
+// [a] close-timbre fR1 for baritone, set by ear (about 630-640 Hz); tenor and bass are scaled from it by their chart [a] fR1.
+// fR1 only comes down to this value, never up.
+const CLOSE_A = 634;
 function closeBlend() {
   // 0 below the start note, 1 from the start note up, easing in over the half step below it
-  if (state.track !== "h3" || state.voice !== "low") return 0;
+  if (state.track !== "h3" || grp() !== "low") return 0;
   return Math.min(1, Math.max(0, state.midi - (CLOSE_START[state.passaggio] - 1)));
 }
 const glide = (a, b, t) => a * Math.pow(b / a, t);
 function nearestVowel() {
-  const V = VOWELS[state.voice]; let best = "a", bd = Infinity;
+  const V = vset(); let best = "a", bd = Infinity;
   for (const k of Object.keys(V)) {
     if (k === "F345") continue;
     const d = Math.log(state.f1 / V[k][0]) ** 2 + Math.log(state.f2 / V[k][1]) ** 2;
@@ -694,7 +844,7 @@ function closeTarget() {
   const fo = f0(), v = nearestVowel();
   if (v === "i") return { f1: Math.max(state.f1, fo * 1.11), rate: MOD_RATE };
   const zone = (f) => Math.min(Math.max(f, fo * Math.pow(2, 2.5 / 12)), 2 * fo * Math.pow(2, -1 / 12));
-  if (v === "a") return { f1: zone(state.f1 * 0.88), rate: 0, f2mult: 1.05 };
+  if (v === "a") return { f1: zone(Math.min(state.f1, CLOSE_A * vset().a[0] / VOICE_SETS.baritone.a[0])), rate: 0, f2mult: 1.05 };
   if (v === "u") return { f1: Math.min(Math.max(state.f1, fo * Math.pow(2, 2.5 / 12)), 2 * fo * Math.pow(2, -1 / 12)), rate: 0 };
   return { f1: fo * Math.SQRT2, rate: (v === "e" || v === "E") ? MOD_RATE : 0 };
 }
@@ -703,7 +853,7 @@ function effF1() {
   if (state.track === "h1") return Math.max(state.f1, fo * 1.06);
   if (state.track === "h2") return Math.max(state.f1, 2 * fo * 1.03);
   // [i] starts tracking on its own, before H1 can reach fR1 (no whoop), whatever the start note
-  if (state.track === "h3" && state.voice === "low" && nearestVowel() === "i") return Math.max(state.f1, fo * 1.11);
+  if (state.track === "h3" && grp() === "low" && nearestVowel() === "i") return Math.max(state.f1, fo * 1.11);
   const b = closeBlend();
   if (b > 0) return glide(state.f1, closeTarget().f1, b);
   return state.f1;
@@ -712,7 +862,7 @@ const CLUSTER = { treble: [3100, 3450, 3850], low: [2600, 2900, 3250] };
 const CLUSTER_BAND = { treble: [3000, 4000], low: [2500, 3500] };
 const F2_MID = { treble: 1700, low: 1450 }, MOD_RATE = 0.32;
 function formants() {
-  const c = state.sfc / 100, T = CLUSTER[state.voice];
+  const c = state.sfc / 100, T = CLUSTER[grp()];
   const mix = (a, b) => a * Math.pow(b / a, c);
   const F1 = effF1();
   // fR2 stays where it is set. It moves only when a tracking fR1 comes close, and then only upward,
@@ -720,12 +870,12 @@ function formants() {
   // With "Modify front vowels", a high fR2 also comes down as tracking raises fR1 (about a third as far,
   // in octaves), but not below the middle of the vowel space.
   let F2set = state.f2;
-  if (state.modvowel && F1 > state.f1 && state.f2 > F2_MID[state.voice]) {
-    F2set = Math.max(F2_MID[state.voice], state.f2 * Math.pow(state.f1 / F1, MOD_RATE));
+  if (state.modvowel && F1 > state.f1 && state.f2 > F2_MID[grp()]) {
+    F2set = Math.max(F2_MID[grp()], state.f2 * Math.pow(state.f1 / F1, MOD_RATE));
   }
   // close timbre: front vowels bring fR2 down as fR1 rises; back vowels keep it
   const bc = closeBlend();
-  if (bc > 0 || (state.track === "h3" && state.voice === "low" && nearestVowel() === "i")) {
+  if (bc > 0 || (state.track === "h3" && grp() === "low" && nearestVowel() === "i")) {
     const t = closeTarget();
     if (t.f2mult) F2set = glide(F2set, state.f2 * t.f2mult, bc);
     if (t.rate > 0 && t.f1 > state.f1) F2set = Math.max(Math.min(state.f2, F2_MID.low), state.f2 * Math.pow(state.f1 / F1, t.rate));
@@ -771,7 +921,8 @@ function params(extra) {
   return Object.assign({
     f0: f0(), F: formants(), BW: bandwidths(), vib: state.vib, te: state.oq,
     vibRate: state.vibRate, vibExt: state.vibExt, openDamp: openDampOf(),
-    noise: state.breath / 100, gain: gainCal * state.vol * 1.6, amp: state.playing ? 1 : 0, dyn: true
+    noise: state.breath / 100, gain: gainCal * state.vol * 1.6, amp: state.playing ? 1 : 0, dyn: true,
+    filt: { mode: state.filt, on: [state.filt1, state.filt2, state.filt3], w: [state.filtW1, state.filtW2], sfc: CLUSTER_BAND[grp()] }
   }, extra || {});
 }
 function send(extra) {
@@ -851,11 +1002,45 @@ function tractMag(f, F, BW) {
   }
   return mag;
 }
+// gain of the resonance filter at f (1 when it is off)
+function filtMag(f, F) {
+  const on = [state.filt1, state.filt2, state.filt3];
+  if (state.filt === "off" || !on.some(Boolean)) return state.filt === "only" ? 0 : 1;
+  const B = Voice.bands(F, [state.filtW1, state.filtW2], CLUSTER_BAND[grp()]);
+  const w = 2 * Math.PI * f / SR_VIEW, c1 = Math.cos(w), s1 = Math.sin(w), c2 = Math.cos(2 * w), s2 = Math.sin(2 * w);
+  const resp = (q) => {   // complex response of one biquad
+    const nr = q[0] + q[1] * c1 + q[2] * c2, ni = -(q[1] * s1 + q[2] * s2);
+    const dr = 1 + q[3] * c1 + q[4] * c2, di = -(q[3] * s1 + q[4] * s2), dd = dr * dr + di * di;
+    return [(nr * dr + ni * di) / dd, (ni * dr - nr * di) / dd];
+  };
+  const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+  if (state.filt === "only") {
+    let re = 0, im = 0;
+    for (let r = 0; r < 3; r++) if (on[r]) {
+      let h = [1, 0];
+      for (const Q of Voice.BUTTER8) { h = mul(h, resp(Voice.biq("hp", B[r][0], Q, SR_VIEW))); h = mul(h, resp(Voice.biq("lp", B[r][1], Q, SR_VIEW))); }
+      re += h[0]; im += h[1];
+    }
+    return Math.hypot(re, im);
+  }
+  let m = 1;
+  for (let r = 0; r < 3; r++) if (on[r]) { const h = resp(Voice.biq("notch", Math.sqrt(B[r][0] * B[r][1]), Math.log2(B[r][1] / B[r][0]) / 1.55, SR_VIEW)); m *= h[0] * h[0] + h[1] * h[1]; }
+  return m;
+}
+// the band each active filter covers, in Hz, for shading
+function filtBands(F) {
+  if (state.filt === "off") return [];
+  const B = Voice.bands(F, [state.filtW1, state.filtW2], CLUSTER_BAND[grp()]), out = [];
+  [state.filt1, state.filt2, state.filt3].forEach((on, r) => { if (on) out.push(B[r]); });
+  return out;
+}
 function harmonicLevels(fo, fmax) {
   const F = formants(), BW = bandwidths();
   const kmax = Math.min(K_ALL, Math.floor(fmax / fo));
   const amps = []; let amax = 0;
+  // levels are scaled to the loudest unfiltered harmonic, so filtered harmonics drop on the display
   for (let k = 1; k <= kmax; k++) { const a = SRC.amps[k] * tractMag(k * fo, F, BW); amps[k] = a; if (a > amax) amax = a; }
+  if (state.filt !== "off") for (let k = 1; k <= kmax; k++) amps[k] = Math.max(1e-9, amps[k] * filtMag(k * fo, F));
   const db = [];
   for (let k = 1; k <= kmax; k++) db[k] = 20 * Math.log10(amps[k] / amax);
   return { kmax, db };
@@ -925,6 +1110,13 @@ function drawKeyboard() {
   g.beginPath();
   vals.forEach((m, i) => { const y = Yc(20 * Math.log10(m / cmax)); i ? g.lineTo(i * 2, y) : g.moveTo(0, y); });
   g.strokeStyle = curveCol; g.lineWidth = 2; g.stroke();
+
+  // resonance filter band(s)
+  filtBands(F).forEach(([a, b]) => {
+    const xa = xOfHz(a), xb = xOfHz(b);
+    g.globalAlpha = 0.24; g.fillStyle = cssVar("--accent");
+    g.fillRect(xa, 22, xb - xa, stripH - 22); g.globalAlpha = 1;
+  });
 
   // harmonics as stems, rising from the keys
   const { kmax, db } = harmonicLevels(fo, hzOf(KB_HI + 0.5));
@@ -1201,13 +1393,19 @@ function drawSpectrum() {
   g.globalAlpha = 0.16; g.fillStyle = curveCol; g.fill(); g.globalAlpha = 1;
   path(); g.strokeStyle = curveCol; g.lineWidth = 2; g.stroke(); g.lineWidth = 1;
   if (state.sfc > 0) {
-    const [b0, b1] = CLUSTER_BAND[state.voice];
+    const [b0, b1] = CLUSTER_BAND[grp()];
     if (b0 < fmax) {
       const xa = X(b0), xb = X(Math.min(b1, fmax));
       g.globalAlpha = 0.06 + 0.12 * state.sfc / 100; g.fillStyle = cssVar("--open"); g.fillRect(xa, padT, xb - xa, ph); g.globalAlpha = 1;
       g.fillStyle = cssVar("--open"); g.textAlign = "left"; g.textBaseline = "top"; g.fillText("singer's formant region", xa + 4, padT + 4);
     }
   }
+  filtBands(F).forEach(([a, b]) => {
+    if (a > fmax) return;
+    const xa = X(a), xb = X(Math.min(b, fmax));
+    g.globalAlpha = 0.24; g.fillStyle = cssVar("--accent");
+    g.fillRect(xa, padT, xb - xa, ph); g.globalAlpha = 1;
+  });
   g.setLineDash([4, 4]); g.fillStyle = curveCol; g.textAlign = "center"; g.textBaseline = "bottom";
   for (let i = 0; i < 5; i++) {
     if (F[i] > fmax) continue;
@@ -1293,6 +1491,7 @@ function updateReadout() {
       $("f" + n + "-out").textContent = Math.round(base) + " Hz" + (c > 0 ? " → " + Math.round(eff) : ""); });
     $("sfc-out").textContent = c === 0 ? "Unclustered" : c < 40 ? "Slightly clustered" : c < 80 ? "Partly clustered" : "Clustered"; }
   $("bw1-out").textContent = Math.round(state.bw1) + " Hz";
+  $("filtw1-out").textContent = widthLabel(state.filtW1); $("filtw2-out").textContent = widthLabel(state.filtW2);
   $("bright-out").textContent = state.bright;
   $("oq-out").textContent = state.oq.toFixed(2);
   $("breath-out").textContent = state.breath;
@@ -1334,21 +1533,36 @@ $("mdown").addEventListener("click", () => setMidi(Math.round(state.midi) - 1));
 $("snap").addEventListener("change", (e) => { pitchEl.step = e.target.checked ? "1" : "0.01"; if (e.target.checked) setMidi(Math.round(state.midi)); });
 function pressGroup(sel, attr, val) { document.querySelectorAll(sel).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[attr] === val))); }
 function applyVowel() {
-  const d = VOWELS[state.voice][state.vowel];
-  const hi = VOWELS[state.voice].F345;
+  const d = vset()[state.vowel];
+  const hi = vset().F345;
   state.f1 = d[0]; state.f2 = d[1]; state.f3 = hi[0]; state.f4 = hi[1]; state.f5 = hi[2];
   $("f1").value = state.f1; $("f2").value = state.f2; $("f3").value = state.f3; $("f4").value = state.f4; $("f5").value = state.f5;
+  showTurn();
   refresh();
+}
+const IPA = { i: "i", e: "e", E: "ɛ", a: "a", O: "ɔ", o: "o", u: "u" };
+function showTurn() {
+  const t = TURN[state.voice][state.vowel], f = vset()[state.vowel][0];
+  const same = midiOfName(t[0]) === midiOfName(t[1]);
+  const pair = same ? t[0] + " (the chart prints " + t[0] + " and " + t[1] + ", the same pitch)" : t[0] + " and " + t[1];
+  $("turn-note").textContent = VOICE_NAMES[state.voice] + " [" + IPA[state.vowel] + "] turns from open to close " + (same ? "at " : "between ") + pair +
+    " (Bozeman's chart), so fR1 starts at " + f + " Hz, an octave above. fR2 and the higher resonances are shared by " +
+    (grp() === "treble" ? "soprano and mezzo" : "tenor, baritone and bass") + ".";
 }
 document.querySelectorAll("[data-vowel]").forEach((b) => b.addEventListener("click", () => { state.vowel = b.dataset.vowel; pressGroup("[data-vowel]", "vowel", state.vowel); applyVowel(); }));
 function syncCloseCtl() {
   // the close strategy is for non-treble voices only
-  $("h3-btn").hidden = state.voice !== "low";
-  if (state.voice !== "low" && state.track === "h3") { state.track = "fixed"; pressGroup("[data-track]", "track", state.track); }
+  $("h3-btn").hidden = grp() !== "low";
+  if (grp() !== "low" && state.track === "h3") { state.track = "fixed"; pressGroup("[data-track]", "track", state.track); }
   $("h3-ctl").hidden = state.track !== "h3";
   pressGroup("[data-passaggio]", "passaggio", state.passaggio);
 }
-document.querySelectorAll("[data-voice]").forEach((b) => b.addEventListener("click", () => { state.voice = b.dataset.voice; pressGroup("[data-voice]", "voice", state.voice); syncCloseCtl(); fillStart(); applyVowel(); }));
+document.querySelectorAll("[data-voice]").forEach((b) => b.addEventListener("click", () => {
+  state.voice = b.dataset.voice; pressGroup("[data-voice]", "voice", state.voice);
+  // close timbre start note follows the voice: tenor from F♯4, baritone and bass from F4 (can still be changed)
+  if (grp() === "low") state.passaggio = state.voice === "tenor" ? "tenor" : "bari";
+  syncCloseCtl(); fillStart(); applyVowel();
+}));
 document.querySelectorAll("[data-passaggio]").forEach((b) => b.addEventListener("click", () => { state.passaggio = b.dataset.passaggio; syncCloseCtl(); refresh(); }));
 document.querySelectorAll("[data-track]").forEach((b) => b.addEventListener("click", () => { state.track = b.dataset.track; pressGroup("[data-track]", "track", state.track); syncCloseCtl(); refresh(); }));
 document.querySelectorAll("[data-range]").forEach((b) => b.addEventListener("click", () => { state.range = parseInt(b.dataset.range, 10); pressGroup("[data-range]", "range", b.dataset.range); redraw(); }));
@@ -1361,6 +1575,16 @@ $("oq").addEventListener("input", (e) => { state.oq = parseFloat(e.target.value)
 $("vol").addEventListener("input", (e) => { state.vol = parseFloat(e.target.value); send(); });
 $("vib").addEventListener("change", (e) => { state.vib = e.target.checked; send(); });
 $("modvowel").addEventListener("change", (e) => { state.modvowel = e.target.checked; refresh(); });
+document.querySelectorAll("[data-filt]").forEach((b) => b.addEventListener("click", () => { state.filt = b.dataset.filt; pressGroup("[data-filt]", "filt", state.filt); refresh(); }));
+$("filt1").addEventListener("change", (e) => { state.filt1 = e.target.checked; refresh(); });
+$("filt2").addEventListener("change", (e) => { state.filt2 = e.target.checked; refresh(); });
+$("filt3").addEventListener("change", (e) => { state.filt3 = e.target.checked; refresh(); });
+$("filtw1").addEventListener("input", (e) => { state.filtW1 = parseFloat(e.target.value); refresh(); });
+$("filtw2").addEventListener("input", (e) => { state.filtW2 = parseFloat(e.target.value); refresh(); });
+function widthLabel(w) {
+  const f = [[1 / 6, "1/6"], [1 / 4, "1/4"], [1 / 3, "1/3"], [1 / 2, "1/2"], [2 / 3, "2/3"], [3 / 4, "3/4"], [1, "1"]].find(([v]) => Math.abs(v - w) < 0.012);
+  return (f ? f[1] : w.toFixed(2)) + " octave";
+}
 $("vrate").addEventListener("input", (e) => { state.vibRate = parseFloat(e.target.value); updateReadout(); send(); });
 $("vext").addEventListener("input", (e) => { state.vibExt = parseFloat(e.target.value); updateReadout(); send(); });
 $("decay").addEventListener("input", (e) => { state.decay = parseFloat(e.target.value); refresh(); });
@@ -1376,7 +1600,7 @@ $("reg").addEventListener("input", (e) => { state.reg = parseFloat(e.target.valu
 /* scale player */
 const startSel = $("start");
 function fillStart() {
-  const lo = state.voice === "treble" ? 55 : 43, hi = state.voice === "treble" ? 72 : 60, def = state.voice === "treble" ? 60 : 48;
+  const tr = grp() === "treble", lo = tr ? 55 : 43, hi = tr ? 72 : 60, def = tr ? 60 : 48;
   startSel.innerHTML = "";
   for (let m = lo; m <= hi; m++) { const o = document.createElement("option"); o.value = m; o.textContent = noteName(m); if (m === def) o.selected = true; startSel.appendChild(o); }
   showFirstNote();
@@ -1445,10 +1669,11 @@ $("reset").addEventListener("click", () => {
   pitchEl.step = $("snap").checked ? "1" : "0.01";
   pressGroup("[data-voice]", "voice", state.voice); pressGroup("[data-vowel]", "vowel", state.vowel);
   pressGroup("[data-track]", "track", state.track); pressGroup("[data-src]", "src", state.src);
-  pressGroup("[data-range]", "range", String(state.range));
+  pressGroup("[data-range]", "range", String(state.range)); pressGroup("[data-filt]", "filt", state.filt);
   syncCloseCtl();
   fillStart();
   rebuildSource();
+  showTurn();
   refresh();
 });
 </script>
