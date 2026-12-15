@@ -37,7 +37,7 @@ References (full list with what each is used for is at the bottom of the page):
 - Fant G, Liljencrants J, Lin Q (1985). A four-parameter model of glottal flow. STL-QPSR 26(4):1-13. (The glottal pulse source.)
 - Granqvist S (n.d.). Madde [computer software]. Tolvan Data. https://www.tolvan.com (The synthesizer this lab follows in spirit; no code taken.)
 - Müller M, Wang Z, Caffier F, Caffier PP (2022). New objective timbre parameters for classification of voice type and fach in professional opera singers. Scientific Reports 12:17921. https://doi.org/10.1038/s41598-022-22821-w (Voice-type order of the singer's formant.)
-- Sundberg J (2001). Level and center frequency of the singer's formant. Journal of Voice 15(2):176-186. https://doi.org/10.1016/S0892-1997(01)00019-4 (Singer's formant center by voice type: bass 2.42, baritone 2.55, tenor 2.84, alto about 3 kHz.)
+- Sundberg J (2001). Level and center frequency of the singer's formant. Journal of Voice 15(2):176-186. https://doi.org/10.1016/S0892-1997(01)00019-4 (Singer's formant center by voice type: bass 2.42, baritone 2.55, tenor 2.84, alto about 3 kHz, from long-term average spectra of commercial recordings.)
 
 Open `index.html` in Chrome, or visit the live page through GitHub Pages.
 
