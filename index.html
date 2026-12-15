@@ -350,7 +350,7 @@ details .field { margin-top: 8px; }
           <div class="lab"><label for="filtw2">fR2 width</label><output id="filtw2-out" for="filtw2">1/4 octave</output></div>
           <input type="range" id="filtw2" min="0.15" max="1" step="0.01" value="0.25">
         </div>
-        <p class="note">Only these: you hear just the part of the sound around the ones you check (fR1, fR2, SFC), so the peak stands on its own (turned up to about the loudness of the full voice; the displays show the true levels). Remove these: that part is notched out, so you hear the voice without it. SFC is the singer's formant region, the same band shaded on the spectrum: 2500 to 3500 Hz for tenor, baritone and bass, 3000 to 4000 Hz for soprano and mezzo. The filter follows fR1 and fR2 when they move, and the displays show the filtered levels (the shaded band).</p>
+        <p class="note">Only these: you hear just the part of the sound around the ones you check (fR1, fR2, SFC), so the peak stands on its own (turned up to about the loudness of the full voice; the displays show the true levels). Remove these: that part is notched out, so you hear the voice without it. SFC is the singer's formant region, the same band shaded on the spectrum. It moves with the voice type: about 2310 to 3310 Hz for bass, 2440 to 3440 for baritone, 2730 to 3730 for tenor, 2890 to 3890 for mezzo, and 3000 to 4000 for soprano. The filter follows fR1 and fR2 when they move, and the displays show the filtered levels (the shaded band).</p>
       </div>
 
       <div class="field">
@@ -434,7 +434,7 @@ details .field { margin-top: 8px; }
         <div class="field">
           <div class="lab"><label for="sfc">Cluster: unclustered ↔ clustered</label><output id="sfc-out" for="sfc">Unclustered</output></div>
           <input type="range" id="sfc" min="0" max="100" step="1" value="0">
-          <p class="note">Draws fR3, fR4 and fR5 together into one band: about 2500 to 3500 Hz for tenor, baritone and bass, 3000 to 4000 Hz for soprano and mezzo. The band is shaded on the spectrum. Try the 4 kHz or 8 kHz view.</p>
+          <p class="note">Draws fR3, fR4 and fR5 together into one band. Where it sits follows the voice type, lowest for bass and highest for soprano (Sundberg, 2001): the cluster peaks at about 2.42 kHz for bass, 2.55 for baritone, 2.84 for tenor, 3.0 for mezzo, and 3.1 for soprano. The band is shaded on the spectrum. Try the 4 kHz or 8 kHz view.</p>
         </div>
         <div class="field">
           <div class="lab"><label for="f3">fR3 (unclustered)</label><output id="f3-out" for="f3">3100 Hz</output></div>
@@ -462,7 +462,7 @@ details .field { margin-top: 8px; }
   <section class="panel refs" id="references" aria-label="References">
     <h2>References and credits</h2>
     <p class="note">This lab is a teaching model. The voice is a glottal pulse sent through five resonances, and the strategies (Track H1, Track H2, Close timbre, Modify front vowels) are simplified rules, not a simulation of a singer's vocal tract.</p>
-    <p class="note">The five voice-type buttons set fR1 from Bozeman's chart "Approximate First Formant Locations, with Turning/Closing Pitches Below." The chart gives a pair of notes for each vowel where the voice turns from open to close timbre as H2 rises past fR1, and fR1 is set an octave above that pair, between its two notes. The chart gives fR1 only: fR2 and the higher resonances are one set for soprano and mezzo and one for tenor, baritone and bass, as are the singer's formant regions (2500 to 3500 Hz and 3000 to 4000 Hz). Those values are teaching approximations, not taken from a source. The Close timbre rules, the rate at which Modify front vowels lowers fR2, and the default fR1 widths for Hear the resonances (1/3 octave for fR1, 1/4 octave for fR2) were set by ear by the author.</p>
+    <p class="note">The five voice-type buttons set fR1 from Bozeman's chart "Approximate First Formant Locations, with Turning/Closing Pitches Below." The chart gives a pair of notes for each vowel where the voice turns from open to close timbre as H2 rises past fR1, and fR1 is set an octave above that pair, between its two notes. The chart gives fR1 only: fR2 and the unclustered fR3 to fR5 are one set for soprano and mezzo and one for tenor, baritone and bass, as teaching approximations. When the singer's formant cluster is on, it is moved for each voice type so its peak sits at Sundberg's (2001) center frequencies: 2.42 kHz for bass, 2.55 for baritone, and 2.84 for tenor. Mezzo uses his value for altos (about 3.0 kHz); he found no single peak for sopranos, so soprano keeps the treble set (about 3.1 kHz). The width of the SFC band (1000 Hz) is a teaching approximation. The Close timbre rules, the rate at which Modify front vowels lowers fR2, and the default fR1 widths for Hear the resonances (1/3 octave for fR1, 1/4 octave for fR2) were set by ear by the author.</p>
     <ol>
       <li>Bozeman, K. W. (2013). <i>Practical vocal acoustics: Pedagogic applications for teachers and singers</i>. Pendragon Press.<br><span class="use">Used for: open, close, and whoop timbre and how the readout labels them; raising F1 with the pitch by opening the vowel to keep whoop timbre (Track H1; p. 30); and the chart "Approximate First Formant Locations, with Turning/Closing Pitches Below," which credits this book and sets fR1 for the five voice types (chart image at <a href="http://www.kenbozeman.com/resources/1stFormantLocationsImage.jpg">kenbozeman.com</a>).</span></li>
       <li>Bozeman, K. (2021). <i>Kinesthetic voice pedagogy 2: Motivating acoustic efficiency</i> (Expanded ed.). Inside View Press.<br><span class="use">Used for: the acoustic registration framework the readout follows, for treble and non-treble voices.</span></li>
@@ -470,6 +470,8 @@ details .field { margin-top: 8px; }
       <li>Bristow-Johnson, R. (2021). <i>Audio EQ cookbook</i> (W3C Working Group Note). W3C. <a href="https://www.w3.org/TR/audio-eq-cookbook/">https://www.w3.org/TR/audio-eq-cookbook/</a><br><span class="use">Used for: the filter formulas behind Hear the resonances (band edges and notches).</span></li>
       <li>Fant, G., Liljencrants, J., &amp; Lin, Q. (1985). A four-parameter model of glottal flow. <i>STL-QPSR, 26</i>(4), 1–13.<br><span class="use">Used for: the glottal pulse source (the LF model).</span></li>
       <li>Granqvist, S. (n.d.). <i>Madde</i> [Computer software]. Tolvan Data. <a href="https://www.tolvan.com">https://www.tolvan.com</a><br><span class="use">The formant synthesizer this lab follows in spirit, used by many voice teachers to show harmonics and resonances. No code was taken from it.</span></li>
+      <li>Müller, M., Wang, Z., Caffier, F., &amp; Caffier, P. P. (2022). New objective timbre parameters for classification of voice type and fach in professional opera singers. <i>Scientific Reports, 12</i>, Article 17921. <a href="https://doi.org/10.1038/s41598-022-22821-w">https://doi.org/10.1038/s41598-022-22821-w</a><br><span class="use">Supports the voice-type order of the singer's formant: in recordings of professional opera singers, the frequency of half energy in the singer's formant band averaged 2384 Hz for basses, 2454 for baritones, 2705 for tenors, and 3092 for sopranos (Table 1).</span></li>
+      <li>Sundberg, J. (2001). Level and center frequency of the singer's formant. <i>Journal of Voice, 15</i>(2), 176–186. <a href="https://doi.org/10.1016/S0892-1997(01)00019-4">https://doi.org/10.1016/S0892-1997(01)00019-4</a><br><span class="use">Used for: where the singer's formant cluster sits for each voice type: center frequencies of 2.42 kHz for basses, 2.55 for baritones, 2.84 for tenors, and about 3 kHz for altos, with no single peak for sopranos (p. 181, Fig. 9; p. 185).</span></li>
     </ol>
     <p class="note">Vowel Synth Lab by Chadley Ballantyne, Stetson University.</p>
   </section>
@@ -594,8 +596,8 @@ class Voice {
     this.fMode = "off"; this.fOn = [true, false, false]; this.fW = [0.33, 0.25]; this.fSfc = [3000, 4000];
     this.wO = 0; this.wR = 0; this.sel = [0, 0, 0];
     this.pD = 0; this.pW = 0; this.mk = 1;   // "only" is brought up to about the loudness of the full voice
-    this.fq = new Float64Array(30 * 5);   // 30 biquads x [b0, b1, b2, a1, a2]
-    this.fz = new Float64Array(30 * 4);   // 30 biquads x [x1, x2, y1, y2]
+    this.fq = new Float64Array(48 * 5);   // 48 biquads x [b0, b1, b2, a1, a2]
+    this.fz = new Float64Array(48 * 4);   // 48 biquads x [x1, x2, y1, y2]
     this.coefs();
   }
   // RBJ biquads, normalized [b0, b1, b2, a1, a2]. bp: 0 dB at the center. bw in octaves.
@@ -653,7 +655,8 @@ class Voice {
     // Bands r = 0 fR1, 1 fR2, 2 singer's formant region.
     // "Only": a flat band with steep 8th-order Butterworth edges (48 dB per octave), so harmonics well below
     // or above it are gone, not just turned down. Biquads 8r..8r+3 high-pass at the lower edge, 8r+4..8r+7 low-pass at the upper.
-    // "Remove": notch pair 24+2r, 25+2r at the band's center, about as wide as the band at -3 dB.
+    // "Remove": four notches spread across the band, each used twice (biquads 24+8r..24+8r+7), so the whole
+    // band comes down (at least about 16 dB inside it) while sound half a band outside drops only about 1 dB.
     const q = this.fq, put = (j, c) => { for (let m = 0; m < 5; m++) q[j * 5 + m] = c[m]; };
     const B = Voice.bands(this.F, this.fW, this.fSfc);
     for (let r = 0; r < 3; r++) {
@@ -662,12 +665,17 @@ class Voice {
         put(8 * r + k, Voice.biq("hp", lo, Voice.BUTTER8[k], this.sr));
         put(8 * r + 4 + k, Voice.biq("lp", hi, Voice.BUTTER8[k], this.sr));
       }
-      const nt = Voice.biq("notch", Math.sqrt(lo * hi), Math.log2(hi / lo) / 1.55, this.sr);
-      put(24 + 2 * r, nt); put(25 + 2 * r, nt);
+      Voice.notches(lo, hi, this.sr).forEach((nt, k) => { put(24 + 8 * r + 2 * k, nt); put(25 + 8 * r + 2 * k, nt); });
     }
   }
   static get BUTTER8() { return [0.50980, 0.60134, 0.89998, 2.56292]; }   // Q of the four sections of an 8th-order Butterworth
   band(r, x) { const j = 8 * r; for (let k = 0; k < 8; k++) x = this.bq(j + k, x); return x; }
+  stop(r, x) { const j = 24 + 8 * r; for (let k = 0; k < 8; k++) x = this.bq(j + k, x); return x; }
+  static notches(lo, hi, sr) {   // four notch biquads spread evenly (in octaves) across lo..hi
+    const W = Math.log2(hi / lo), out = [];
+    for (let k = 0; k < 4; k++) out.push(Voice.biq("notch", lo * Math.pow(2, W * (k + 0.5) / 4), W / 4 * 1.2, sr));
+    return out;
+  }
   bq(j, x) {
     const q = this.fq, z = this.fz, c = j * 5, d = j * 4;
     const y = q[c] * x + q[c + 1] * z[d] + q[c + 2] * z[d + 1] - q[c + 3] * z[d + 2] - q[c + 4] * z[d + 3];
@@ -719,10 +727,10 @@ class Voice {
           for (let b = 0; b < 3; b++) if (this.sel[b] > 1e-5) only += this.sel[b] * this.band(b, x);
         }
         let r = x;
-        if (this.wR > 1e-5) for (let b = 0; b < 3; b++) if (this.sel[b] > 1e-5) r += this.sel[b] * (this.bq(25 + 2 * b, this.bq(24 + 2 * b, r)) - r);
+        if (this.wR > 1e-5) for (let b = 0; b < 3; b++) if (this.sel[b] > 1e-5) r += this.sel[b] * (this.stop(b, r) - r);
         const kP = 1 - Math.exp(-1 / (0.25 * sr));
         this.pD += (x * x - this.pD) * kP; this.pW += (only * only - this.pW) * kP;
-        const mkT = Math.min(8, Math.max(1, Math.sqrt(this.pD / (this.pW + 1e-12))));
+        const mkT = Math.min(32, Math.max(1, Math.sqrt(this.pD / (this.pW + 1e-12))));
         this.mk += (mkT - this.mk) * kP;
         x = x * (1 - this.wO - this.wR) + only * this.wO * this.mk + r * this.wR;
       } else if (this.count % 4096 === 0) this.fz.fill(0);
@@ -858,11 +866,18 @@ function effF1() {
   if (b > 0) return glide(state.f1, closeTarget().f1, b);
   return state.f1;
 }
-const CLUSTER = { treble: [3100, 3450, 3850], low: [2600, 2900, 3250] };
-const CLUSTER_BAND = { treble: [3000, 4000], low: [2500, 3500] };
+const CLUSTER_BASE = { treble: [3100, 3450, 3850], low: [2600, 2900, 3250] };
+const CLUSTER_BAND_BASE = { treble: [3000, 4000], low: [2500, 3500] };
+// Singer's formant center by voice type: fR3-fR5 (clustered) and the SFC band move together so the cluster's peak
+// sits at Sundberg's (2001) LTAS center frequencies: bass 2.42 kHz, baritone 2.55, tenor 2.84, alto about 3.0
+// (used for mezzo). Sundberg found no single peak for sopranos, so soprano keeps the treble set (peak about 3.1 kHz).
+// Peaks measured on the lab's resonance curve for [a] with the cluster on: before the shift, about 2.60 kHz (low) and 3.11 kHz (treble).
+const SFC_SHIFT = { soprano: 0, mezzo: -110, tenor: 230, baritone: -60, bass: -190 };
+const clusterOf = () => CLUSTER_BASE[grp()].map((f) => f + SFC_SHIFT[state.voice]);
+const sfcBand = () => CLUSTER_BAND_BASE[grp()].map((f) => f + SFC_SHIFT[state.voice]);
 const F2_MID = { treble: 1700, low: 1450 }, MOD_RATE = 0.32;
 function formants() {
-  const c = state.sfc / 100, T = CLUSTER[grp()];
+  const c = state.sfc / 100, T = clusterOf();
   const mix = (a, b) => a * Math.pow(b / a, c);
   const F1 = effF1();
   // fR2 stays where it is set. It moves only when a tracking fR1 comes close, and then only upward,
@@ -922,7 +937,7 @@ function params(extra) {
     f0: f0(), F: formants(), BW: bandwidths(), vib: state.vib, te: state.oq,
     vibRate: state.vibRate, vibExt: state.vibExt, openDamp: openDampOf(),
     noise: state.breath / 100, gain: gainCal * state.vol * 1.6, amp: state.playing ? 1 : 0, dyn: true,
-    filt: { mode: state.filt, on: [state.filt1, state.filt2, state.filt3], w: [state.filtW1, state.filtW2], sfc: CLUSTER_BAND[grp()] }
+    filt: { mode: state.filt, on: [state.filt1, state.filt2, state.filt3], w: [state.filtW1, state.filtW2], sfc: sfcBand() }
   }, extra || {});
 }
 function send(extra) {
@@ -1006,7 +1021,7 @@ function tractMag(f, F, BW) {
 function filtMag(f, F) {
   const on = [state.filt1, state.filt2, state.filt3];
   if (state.filt === "off" || !on.some(Boolean)) return state.filt === "only" ? 0 : 1;
-  const B = Voice.bands(F, [state.filtW1, state.filtW2], CLUSTER_BAND[grp()]);
+  const B = Voice.bands(F, [state.filtW1, state.filtW2], sfcBand());
   const w = 2 * Math.PI * f / SR_VIEW, c1 = Math.cos(w), s1 = Math.sin(w), c2 = Math.cos(2 * w), s2 = Math.sin(2 * w);
   const resp = (q) => {   // complex response of one biquad
     const nr = q[0] + q[1] * c1 + q[2] * c2, ni = -(q[1] * s1 + q[2] * s2);
@@ -1024,13 +1039,13 @@ function filtMag(f, F) {
     return Math.hypot(re, im);
   }
   let m = 1;
-  for (let r = 0; r < 3; r++) if (on[r]) { const h = resp(Voice.biq("notch", Math.sqrt(B[r][0] * B[r][1]), Math.log2(B[r][1] / B[r][0]) / 1.55, SR_VIEW)); m *= h[0] * h[0] + h[1] * h[1]; }
+  for (let r = 0; r < 3; r++) if (on[r]) for (const q of Voice.notches(B[r][0], B[r][1], SR_VIEW)) { const h = resp(q); m *= Math.pow(h[0] * h[0] + h[1] * h[1], 2); }
   return m;
 }
 // the band each active filter covers, in Hz, for shading
 function filtBands(F) {
   if (state.filt === "off") return [];
-  const B = Voice.bands(F, [state.filtW1, state.filtW2], CLUSTER_BAND[grp()]), out = [];
+  const B = Voice.bands(F, [state.filtW1, state.filtW2], sfcBand()), out = [];
   [state.filt1, state.filt2, state.filt3].forEach((on, r) => { if (on) out.push(B[r]); });
   return out;
 }
@@ -1393,7 +1408,7 @@ function drawSpectrum() {
   g.globalAlpha = 0.16; g.fillStyle = curveCol; g.fill(); g.globalAlpha = 1;
   path(); g.strokeStyle = curveCol; g.lineWidth = 2; g.stroke(); g.lineWidth = 1;
   if (state.sfc > 0) {
-    const [b0, b1] = CLUSTER_BAND[grp()];
+    const [b0, b1] = sfcBand();
     if (b0 < fmax) {
       const xa = X(b0), xb = X(Math.min(b1, fmax));
       g.globalAlpha = 0.06 + 0.12 * state.sfc / 100; g.fillStyle = cssVar("--open"); g.fillRect(xa, padT, xb - xa, ph); g.globalAlpha = 1;

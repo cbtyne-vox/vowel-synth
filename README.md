@@ -26,7 +26,7 @@ It shows harmonics and vocal-tract resonances on a piano keyboard, a grand staff
 
 Made in the tradition of MADDE, Svante Granqvist's formant synthesizer.
 
-The open, close, and whoop timbre framework, the way the readout labels it, and the fR1 values for the five voice types come from Kenneth Bozeman's work on acoustic registration. fR2 and the higher resonances, and the singer's formant regions, are teaching approximations. The Close timbre rules, the Modify front vowels rate, and the default filter widths were set by ear.
+The open, close, and whoop timbre framework, the way the readout labels it, and the fR1 values for the five voice types come from Kenneth Bozeman's work on acoustic registration. fR2 and the unclustered higher resonances are teaching approximations. The singer's formant cluster moves with the voice type, after Sundberg (2001). The Close timbre rules, the Modify front vowels rate, and the default filter widths were set by ear.
 
 References (full list with what each is used for is at the bottom of the page):
 
@@ -36,6 +36,8 @@ References (full list with what each is used for is at the bottom of the page):
 - Bristow-Johnson R (2021). Audio EQ Cookbook. W3C Working Group Note. https://www.w3.org/TR/audio-eq-cookbook/ (Filter formulas for Hear the resonances.)
 - Fant G, Liljencrants J, Lin Q (1985). A four-parameter model of glottal flow. STL-QPSR 26(4):1-13. (The glottal pulse source.)
 - Granqvist S (n.d.). Madde [computer software]. Tolvan Data. https://www.tolvan.com (The synthesizer this lab follows in spirit; no code taken.)
+- Müller M, Wang Z, Caffier F, Caffier PP (2022). New objective timbre parameters for classification of voice type and fach in professional opera singers. Scientific Reports 12:17921. https://doi.org/10.1038/s41598-022-22821-w (Voice-type order of the singer's formant.)
+- Sundberg J (2001). Level and center frequency of the singer's formant. Journal of Voice 15(2):176-186. https://doi.org/10.1016/S0892-1997(01)00019-4 (Singer's formant center by voice type: bass 2.42, baritone 2.55, tenor 2.84, alto about 3 kHz.)
 
 Open `index.html` in Chrome, or visit the live page through GitHub Pages.
 
