@@ -202,6 +202,7 @@ details .field { margin-top: 8px; }
       <span><i class="sw" style="background: var(--hn)"></i>H3 and up</span>
       <span><i class="sw" style="background: var(--curve)"></i>resonance curve with fR1 to fR5</span>
     </div>
+    <p class="note" id="kb-off" hidden></p>
   </section>
 
   <section class="panel" aria-label="Grand staff">
@@ -240,6 +241,7 @@ details .field { margin-top: 8px; }
           <span><i class="sw" style="background: var(--hn)"></i>higher harmonics</span>
           <span><i class="sw" style="background: var(--curve)"></i>vocal-tract resonance curve</span>
         </div>
+        <p class="note" id="spec-off" hidden></p>
       </section>
 
       <section class="panel" aria-label="Waveform">
@@ -1183,8 +1185,9 @@ function drawKeyboard() {
 
   // resonance markers through strip and keys, with drag handles
   const labs = ["fR1", "fR2", "fR3", "fR4", "fR5"];
-  const offKb = []; for (let i = 0; i < 5; i++) if (xOfHz(F[i]) > w) offKb.push(labs[i]);
-  if (offKb.length) { g.fillStyle = curveCol; g.textAlign = "right"; g.textBaseline = "top"; g.fillText(offKb.join(", ") + " →", w - 4, 24); }
+  { const offKb = []; for (let i = 0; i < 5; i++) if (xOfHz(F[i]) > w) offKb.push(labs[i] + " (" + Math.round(F[i]) + " Hz)");
+    const el = $("kb-off"); el.hidden = !offKb.length;
+    if (offKb.length) el.textContent = offKb.join(", ") + (offKb.length > 1 ? " are" : " is") + " above the top of the keyboard. The spectrum's 8 kHz view shows " + (offKb.length > 1 ? "them" : "it") + "."; }
   for (let i = 0; i < 5; i++) {
     const x = xOfHz(F[i]);
     if (x < 0 || x > w) continue;
@@ -1431,13 +1434,10 @@ function drawSpectrum() {
     g.globalAlpha = 0.24; g.fillStyle = cssVar("--accent");
     g.fillRect(xa, padT, xb - xa, ph); g.globalAlpha = 1;
   });
-  // resonances above this view: name them at the right edge, so nobody thinks they're missing
-  const off = []; for (let i = 0; i < 5; i++) if (F[i] > fmax) off.push("fR" + (i + 1) + " " + Math.round(F[i]) + " Hz");
-  if (off.length) {
-    g.fillStyle = curveCol; g.textAlign = "right"; g.textBaseline = "top";
-    g.fillText(off.join(", ") + " →", padL + pw - 4, padT + 36);
-    g.fillText("above this view (try " + (fmax < 8000 ? (fmax < 4000 ? "4 kHz or 8 kHz" : "8 kHz") : "a wider view") + ")", padL + pw - 4, padT + 50);
-  }
+  // resonances above this view: named in a line under the spectrum, so nobody thinks they're missing
+  { const off = []; for (let i = 0; i < 5; i++) if (F[i] > fmax) off.push("fR" + (i + 1) + " (" + Math.round(F[i]) + " Hz)");
+    const el = $("spec-off"); el.hidden = !off.length;
+    if (off.length) el.textContent = off.join(", ") + (off.length > 1 ? " are" : " is") + " above this view." + (fmax < 8000 ? " Try " + (fmax < 4000 ? "4 kHz or 8 kHz" : "8 kHz") + " to see " + (off.length > 1 ? "them" : "it") + "." : ""); }
   g.setLineDash([4, 4]); g.fillStyle = curveCol; g.textAlign = "center"; g.textBaseline = "bottom";
   for (let i = 0; i < 5; i++) {
     if (F[i] > fmax) continue;
