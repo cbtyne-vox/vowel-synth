@@ -289,6 +289,12 @@ details .field { margin-top: 8px; }
       </div>
 
       <div class="field">
+        <div class="lab"><label for="sfc">Singer's formant cluster</label><output id="sfc-out" for="sfc">Unclustered</output></div>
+        <input type="range" id="sfc" min="0" max="100" step="1" value="0">
+        <p class="note">Draws fR3, fR4 and fR5 together into one band. Picking a voice sets it: clustered for tenor, baritone and bass, partly clustered for mezzo, and unclustered for soprano, since sopranos don't cluster these resonances (Sundberg, 2001). Where it sits follows the voice type, lowest for bass and highest for soprano (Sundberg, 2001): the cluster peaks at about 2.42 kHz for bass, 2.55 for baritone, 2.84 for tenor, 3.0 for mezzo, and 3.1 for soprano. The band is shaded on the spectrum. Try the 4 kHz or 8 kHz view.</p>
+      </div>
+
+      <div class="field">
         <span class="lab">Vowel</span>
         <div class="row vowels" role="group" aria-label="Vowel">
           <button type="button" data-vowel="i">i</button>
@@ -350,7 +356,7 @@ details .field { margin-top: 8px; }
           <div class="lab"><label for="filtw2">fR2 width</label><output id="filtw2-out" for="filtw2">1/4 octave</output></div>
           <input type="range" id="filtw2" min="0.15" max="1" step="0.01" value="0.25">
         </div>
-        <p class="note">Only these: you hear just the part of the sound around the ones you check (fR1, fR2, SFC), so the peak stands on its own (turned up to about the loudness of the full voice; the displays show the true levels). Remove these: that part is notched out, so you hear the voice without it. SFC is the singer's formant region, the same band shaded on the spectrum. It moves with the voice type: about 2310 to 3310 Hz for bass, 2440 to 3440 for baritone, 2730 to 3730 for tenor, 2890 to 3890 for mezzo, and 3000 to 4000 for soprano. The filter follows fR1 and fR2 when they move, and the displays show the filtered levels (the shaded band).</p>
+        <p class="note">Only these: you hear just the part of the sound around the ones you check (fR1, fR2, SFC), so the peak stands on its own (turned up to about the loudness of the full voice; the displays show the true levels). Remove these: that part is notched out, so you hear the voice without it. SFC is the singer's formant region, the same band shaded on the spectrum. It moves with the voice type: about 2320 to 3320 Hz for bass, 2450 to 3450 for baritone, 2740 to 3740 for tenor, 2890 to 3890 for mezzo, and 3000 to 4000 for soprano. The filter follows fR1 and fR2 when they move, and the displays show the filtered levels (the shaded band).</p>
       </div>
 
       <div class="field">
@@ -430,12 +436,7 @@ details .field { margin-top: 8px; }
       </details>
 
       <details>
-        <summary>Singer's formant cluster (advanced)</summary>
-        <div class="field">
-          <div class="lab"><label for="sfc">Cluster: unclustered ↔ clustered</label><output id="sfc-out" for="sfc">Unclustered</output></div>
-          <input type="range" id="sfc" min="0" max="100" step="1" value="0">
-          <p class="note">Draws fR3, fR4 and fR5 together into one band. Where it sits follows the voice type, lowest for bass and highest for soprano (Sundberg, 2001): the cluster peaks at about 2.42 kHz for bass, 2.55 for baritone, 2.84 for tenor, 3.0 for mezzo, and 3.1 for soprano. The band is shaded on the spectrum. Try the 4 kHz or 8 kHz view.</p>
-        </div>
+        <summary>fR3, fR4 and fR5 (advanced)</summary>
         <div class="field">
           <div class="lab"><label for="f3">fR3 (unclustered)</label><output id="f3-out" for="f3">3100 Hz</output></div>
           <input type="range" id="f3" min="1800" max="4200" step="10" value="3100">
@@ -872,7 +873,10 @@ const CLUSTER_BAND_BASE = { treble: [3000, 4000], low: [2500, 3500] };
 // sits at Sundberg's (2001) LTAS center frequencies: bass 2.42 kHz, baritone 2.55, tenor 2.84, alto about 3.0
 // (used for mezzo). Sundberg found no single peak for sopranos, so soprano keeps the treble set (peak about 3.1 kHz).
 // Peaks measured on the lab's resonance curve for [a] with the cluster on: before the shift, about 2.60 kHz (low) and 3.11 kHz (treble).
-const SFC_SHIFT = { soprano: 0, mezzo: -110, tenor: 230, baritone: -60, bass: -190 };
+const SFC_SHIFT = { soprano: 0, mezzo: -110, tenor: 236, baritone: -54, bass: -184 };
+// Where the cluster slider starts when a voice is picked: on for tenor, baritone and bass, partly for mezzo
+// (Sundberg's altos had a less marked peak), off for soprano (he found no single peak for sopranos).
+const SFC_DEFAULT = { soprano: 0, mezzo: 50, tenor: 100, baritone: 100, bass: 100 };
 const clusterOf = () => CLUSTER_BASE[grp()].map((f) => f + SFC_SHIFT[state.voice]);
 const sfcBand = () => CLUSTER_BAND_BASE[grp()].map((f) => f + SFC_SHIFT[state.voice]);
 const F2_MID = { treble: 1700, low: 1450 }, MOD_RATE = 0.32;
@@ -1179,6 +1183,8 @@ function drawKeyboard() {
 
   // resonance markers through strip and keys, with drag handles
   const labs = ["fR1", "fR2", "fR3", "fR4", "fR5"];
+  const offKb = []; for (let i = 0; i < 5; i++) if (xOfHz(F[i]) > w) offKb.push(labs[i]);
+  if (offKb.length) { g.fillStyle = curveCol; g.textAlign = "right"; g.textBaseline = "top"; g.fillText(offKb.join(", ") + " →", w - 4, 24); }
   for (let i = 0; i < 5; i++) {
     const x = xOfHz(F[i]);
     if (x < 0 || x > w) continue;
@@ -1412,7 +1418,11 @@ function drawSpectrum() {
     if (b0 < fmax) {
       const xa = X(b0), xb = X(Math.min(b1, fmax));
       g.globalAlpha = 0.06 + 0.12 * state.sfc / 100; g.fillStyle = cssVar("--open"); g.fillRect(xa, padT, xb - xa, ph); g.globalAlpha = 1;
-      g.fillStyle = cssVar("--open"); g.textAlign = "left"; g.textBaseline = "top"; g.fillText("singer's formant region", xa + 4, padT + 4);
+      let pk = b0, pm = 0;
+      for (let f = b0; f <= b1; f += 5) { const m = tractMag(f, F, BW); if (m > pm) { pm = m; pk = f; } }
+      g.fillStyle = cssVar("--open"); g.textAlign = "left"; g.textBaseline = "top";
+      g.fillText("singer's formant region", xa + 4, padT + 4);
+      g.fillText("peak " + (pk / 1000).toFixed(2) + " kHz", xa + 4, padT + 18);
     }
   }
   filtBands(F).forEach(([a, b]) => {
@@ -1421,6 +1431,13 @@ function drawSpectrum() {
     g.globalAlpha = 0.24; g.fillStyle = cssVar("--accent");
     g.fillRect(xa, padT, xb - xa, ph); g.globalAlpha = 1;
   });
+  // resonances above this view: name them at the right edge, so nobody thinks they're missing
+  const off = []; for (let i = 0; i < 5; i++) if (F[i] > fmax) off.push("fR" + (i + 1) + " " + Math.round(F[i]) + " Hz");
+  if (off.length) {
+    g.fillStyle = curveCol; g.textAlign = "right"; g.textBaseline = "top";
+    g.fillText(off.join(", ") + " →", padL + pw - 4, padT + 36);
+    g.fillText("above this view (try " + (fmax < 8000 ? (fmax < 4000 ? "4 kHz or 8 kHz" : "8 kHz") : "a wider view") + ")", padL + pw - 4, padT + 50);
+  }
   g.setLineDash([4, 4]); g.fillStyle = curveCol; g.textAlign = "center"; g.textBaseline = "bottom";
   for (let i = 0; i < 5; i++) {
     if (F[i] > fmax) continue;
@@ -1576,6 +1593,7 @@ document.querySelectorAll("[data-voice]").forEach((b) => b.addEventListener("cli
   state.voice = b.dataset.voice; pressGroup("[data-voice]", "voice", state.voice);
   // close timbre start note follows the voice: tenor from F♯4, baritone and bass from F4 (can still be changed)
   if (grp() === "low") state.passaggio = state.voice === "tenor" ? "tenor" : "bari";
+  state.sfc = SFC_DEFAULT[state.voice]; $("sfc").value = state.sfc;
   syncCloseCtl(); fillStart(); applyVowel();
 }));
 document.querySelectorAll("[data-passaggio]").forEach((b) => b.addEventListener("click", () => { state.passaggio = b.dataset.passaggio; syncCloseCtl(); refresh(); }));
